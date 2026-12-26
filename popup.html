@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cart Price Watch</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="row spread">
+      <h1>Cart Price Watch</h1>
+      <a href="#" id="basket" class="btn">Open basket ↗</a>
+    </div>
+    <div class="mut" id="status"></div>
+    <div id="err" role="alert"></div>
+    <div class="row settings">
+      <select id="domain" aria-label="Amazon site"></select>
+      <select id="interval" aria-label="Check frequency"></select>
+      <button class="p" id="check">Check now</button>
+    </div>
+    <label class="row mut"><input type="checkbox" id="notifyChanges"> Notify me on any price change (up or down)</label>
+    <label class="row mut"><input type="checkbox" id="notifyLowest"> Notify me when an item hits a new lowest price</label>
+  </header>
+  <div class="card summary">
+    <div>
+      <div class="title">Whole cart</div>
+      <div id="cartTotal"></div>
+    </div>
+    <div class="row" id="cartRule"></div>
+  </div>
+  <div id="items"></div>
+  <!-- Define the chart builder before popup.js draws the first item cards. -->
+  <script src="chart.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

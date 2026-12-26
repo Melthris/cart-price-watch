@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light dark;
+  --bg:#f3f6fa; --fg:#172337; --mut:#52647b; --line:#dbe3ec;
+  --card:#fff; --acc:#065fc8; --green:#087448; --error:#c01b32;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#14181f; --fg:#f1f5fc; --mut:#afbfd3; --line:#374354;
+    --card:#202732; --acc:#79b7ff; --green:#6edca6; --error:#ff8492;
+  }
+}
+body {
+  width:408px; margin:0; padding:14px; background:var(--bg); color:var(--fg);
+  font:13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.spread { justify-content:space-between; }
+h1 { font-size:17px; margin:0; letter-spacing:-.35px; }
+.mut { color:var(--mut); font-size:12px; }
+.title { font-weight:600; }
+a { color:inherit; text-decoration:none; }
+a:hover { text-decoration:underline; }
+a.btn { color:var(--acc); font-weight:500; }
+#err:not(:empty) { color:var(--error); margin:8px 0; }
+.settings { margin:10px 0 8px; }
+.settings select { flex:1; }
+label { margin:3px 0; }
+input[type=checkbox] { margin:0; accent-color:var(--acc); }
+select, input, button {
+  font:inherit; color:var(--fg); background:var(--card); border:1px solid var(--line);
+  border-radius:7px; padding:4px 7px;
+}
+input[type=number] { width:74px; }
+button, select, label, input[type=checkbox] { cursor:pointer; }
+button:hover, select:hover { border-color:var(--acc); }
+button.p { background:#0865ce; color:#fff; border-color:#0865ce; font-weight:600; min-width:94px; }
+button.p:hover { background:#0759b6; }
+:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+
+.card {
+  background:var(--card); border-radius:12px; border:1px solid var(--line);
+  padding:12px 14px; margin-top:10px;
+}
+.summary { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+#cartTotal { font-size:18px; font-weight:650; }
+#cartTotal .mut { font-weight:400; }
+#cartRule { flex-wrap:nowrap; }
+.product { display:flex; gap:12px; align-items:center; }
+.product .title {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  overflow:hidden; overflow-wrap:anywhere; font-size:14px; line-height:1.3;
+}
+.photo { flex:none; }
+.photo img { display:block; object-fit:contain; border-radius:7px; background:#fff; }
+.details { flex:1; min-width:0; }
+.prices { margin-top:3px; column-gap:9px; row-gap:0; }
+.price { font-size:18px; font-weight:650; }
+.down { color:var(--green); font-weight:600; font-size:12px; }
+.low { color:var(--green); font-weight:600; margin-left:8px; }
+.facts { margin:0 0 9px; line-height:1.55; }
+.rule { padding-top:9px; border-top:1px solid var(--line); }
+.rule button { margin-left:auto; }
+
+.history { margin:10px 0 8px; }
+.history-label { font-weight:600; font-size:12px; }
+.first-price { margin-top:3px; }
+.ranges { display:flex; border-radius:7px; padding:2px; background:var(--bg); }
+.ranges:empty { display:none; }
+.ranges button {
+  border:0; padding:2px 8px; font-size:11px; font-weight:600;
+  color:var(--mut); background:transparent; border-radius:5px;
+}
+.ranges button:hover { color:var(--acc); }
+.ranges [aria-pressed=true] {
+  background:var(--card); color:var(--acc);
+  box-shadow:0 1px 3px #0002;
+}
+/* The SVG and its time labels share the first column. The second grows
+   with the formatted prices so currency symbols never cover the line. */
+.plot {
+  display:grid; grid-template-columns:minmax(0, 1fr) auto;
+  column-gap:8px; cursor:crosshair; margin-top:4px;
+  color:var(--mut); font-size:11px; border-radius:5px;
+}
+.plot svg { width:100%; height:72px; color:var(--acc); }
+.gridline { stroke:var(--line); stroke-dasharray:3 3; }
+.price-line { fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; }
+.guide { stroke:currentColor; stroke-dasharray:3 2; opacity:.6; }
+.point { fill:currentColor; stroke:var(--card); stroke-width:1.5; }
+.axis { display:flex; flex-direction:column; justify-content:space-between; text-align:right; }
+.axis span:only-child { margin:auto 0; }
+.dates { grid-column:1; }

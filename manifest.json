@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Cart Price Watch",
+  "version": "1.4.0",
+  "description": "Track Amazon cart prices with per-item history graphs and alerts for individual items or your whole cart.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://www.amazon.com.au/*",
+    "https://www.amazon.com/*",
+    "https://www.amazon.co.uk/*",
+    "https://www.amazon.ca/*",
+    "https://www.amazon.de/*",
+    "https://m.media-amazon.com/*",
+    "https://images-na.ssl-images-amazon.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Cart Price Watch"
+  },
+  "icons": {
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.com.au/gp/cart/*",
+        "https://www.amazon.com.au/cart*",
+        "https://www.amazon.com/gp/cart/*",
+        "https://www.amazon.com/cart*",
+        "https://www.amazon.co.uk/gp/cart/*",
+        "https://www.amazon.co.uk/cart*",
+        "https://www.amazon.ca/gp/cart/*",
+        "https://www.amazon.ca/cart*",
+        "https://www.amazon.de/gp/cart/*",
+        "https://www.amazon.de/cart*"
+      ],
+      "js": [
+        "parse.js",
+        "content.js"
+      ]
+    }
+  ]
+}

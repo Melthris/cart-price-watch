@@ -2,7 +2,7 @@
 
 Track Amazon cart prices in Chrome and Brave. See a price history graph for each item, set a target price, or get an alert when the same basket costs less.
 
-**[Download v1.4.0 (ZIP)](https://github.com/Melthris/cart-price-watch/archive/refs/tags/v1.4.0.zip)** · [Install](#install-in-chrome-or-brave) · [Update](#update-an-existing-copy) · [Privacy](#data-and-permissions)
+**[Download ZIP](https://github.com/Melthris/cart-price-watch/archive/refs/heads/main.zip)** · [Install](#install-in-chrome-or-brave) · [Update](#update-an-existing-copy) · [Privacy](#data-and-permissions) · [MIT licence](LICENSE)
 
 ## Install in Chrome or Brave
 
@@ -90,3 +90,7 @@ node --test tests/background.test.js
 | `background.js` | Schedule checks, store history, compare prices and deliver alerts |
 | `popup.html`, `popup.css` and `popup.js` | Render the toolbar popup and update rules |
 | `chart.js` | Draw the interactive SVG graphs from stored readings |
+
+## Licence
+
+Cart Price Watch is released under the [MIT licence](LICENSE). Copyright © 2026 Melthris.
